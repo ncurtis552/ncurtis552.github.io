@@ -153,7 +153,7 @@
   const lbImg = lb.querySelector("img");
   const lbCap = lb.querySelector("figcaption");
   const closeLb = () => { lb.classList.remove("is-open"); lbImg.src = ""; document.body.style.overflow = ""; };
-  projList.addEventListener("click", (e) => {
+  document.addEventListener("click", (e) => {
     const b = e.target.closest(".shot");
     if (!b) return;
     lbImg.src = b.dataset.full; lbImg.alt = b.dataset.cap; lbCap.textContent = b.dataset.cap;
@@ -161,6 +161,34 @@
   });
   lb.addEventListener("click", (e) => { if (e.target === lb || e.target.closest(".lightbox__close")) closeLb(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && lb.classList.contains("is-open")) closeLb(); });
+
+  /* ---- 5b. Graphic design gallery -------------------------------------- */
+  const D = CONTENT.design || {};
+  const designSection = document.getElementById("design");
+  if (designSection) {
+    const pieces = (D.pieces || []).filter((p) => p && p.src);
+    if (!pieces.length) {
+      // Nothing to show yet — hide the section and its nav link.
+      designSection.remove();
+      document.querySelector('.nav__links a[href="#design"]')?.remove();
+    } else {
+      const heading = document.getElementById("designHeading");
+      if (heading && D.heading) heading.textContent = D.heading;
+      const intro = document.getElementById("designIntro");
+      if (intro) { if (D.intro) intro.textContent = D.intro; else intro.remove(); }
+      const gal = document.getElementById("designGallery");
+      pieces.forEach((pc) => {
+        const fig = el("figure", "design-item");
+        fig.setAttribute("data-reveal", "");
+        const title = pc.title ? `<figcaption>${esc(pc.title)}</figcaption>` : "";
+        fig.innerHTML = `
+          <button class="shot shot--free" data-full="${esc(pc.src)}" data-cap="${esc(pc.caption || pc.title || "")}" aria-label="Enlarge image">
+            <img src="${esc(pc.src)}" alt="${esc(pc.title || "Graphic design piece")}" loading="lazy" />
+          </button>${title}`;
+        gal.appendChild(fig);
+      });
+    }
+  }
 
   /* ---- 6. Interests ---------------------------------------------------- */
   const I = CONTENT.interests || {};
@@ -330,6 +358,11 @@
     });
   }
   buildHeroForest();
+
+  // Renumber section indices sequentially so hidden sections never leave a gap.
+  document.querySelectorAll(".section__index").forEach((node, i) => {
+    node.textContent = String(i + 1).padStart(2, "0");
+  });
 
   // Set document title from name
   if (CONTENT.name) document.title = `${CONTENT.name} — ${CONTENT.role || "Portfolio"}`;

@@ -187,6 +187,10 @@ const CONTENT = {
       photos: [
         { src: "assets/projects/lset-cad-1.jpg", caption: "CAD assembly — L.S.E.T. bracket and end caps in the test cylinder" },
         { src: "assets/projects/lset-cad-2.jpg", caption: "CAD assembly — side section view" },
+        { src: "assets/projects/lset-drawing-bracket.jpg", caption: "Technical drawing — sponge sensor bracket" },
+        { src: "assets/projects/lset-drawing-bracket2.jpg", caption: "Technical drawing — sponge sensor bracket (v2)" },
+        { src: "assets/projects/lset-drawing-box.jpg", caption: "Technical drawing — L.S.E.T. enclosure box" },
+        { src: "assets/projects/lset-drawing-lid.jpg", caption: "Technical drawing — polycarbonate box lid" },
         { src: "assets/projects/lset-device.jpg", caption: "L.S.E.T. device — friction-fit sensor bracket" },
         { src: "assets/projects/lset-in-cylinder.jpg", caption: "Sensor bracket seated inside a polycarbonate test cylinder" },
         { src: "assets/projects/test-cylinder.jpg", caption: "Polycarbonate end-cap test cylinder with friction-fit rings" },
@@ -207,6 +211,26 @@ const CONTENT = {
       photos: [],
     },
   ],
+
+  /* ---- Graphic design gallery -----------------------------------------
+     Personal graphic design / art shown in a masonry gallery (click to
+     enlarge). Drop image files in assets/design/ and add one line per piece.
+     `title` shows as a caption under the image (optional).
+     Leave pieces: [] and the whole section (and its nav link) stays hidden.
+     -------------------------------------------------------------------- */
+  design: {
+    heading: "Graphic Design",
+    intro:
+      "Engineering and art are one and the same to me. A selection of personal " +
+      "graphic design and illustration work.",
+    pieces: [
+      { src: "assets/design/longforgotten-album-art.jpg", title: "Long Forgotten — album art" },
+      { src: "assets/design/faith-in-silence-demo.jpg",   title: "Faith In Silence — demo one" },
+      { src: "assets/design/master-of-your-will.jpg",     title: "Master of Your Will — single art" },
+      { src: "assets/design/longforgotten-live.jpg",      title: "Long Forgotten — live collage" },
+      { src: "assets/design/longforgotten-merch.jpg",     title: "Long Forgotten — merch design" },
+    ],
+  },
 
   /* ---- Personal interests (with the hiking photo) --------------------- */
   interests: {

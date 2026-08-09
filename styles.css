@@ -341,6 +341,19 @@ html[data-theme="dark"] .chip { color: var(--accent-strong); }
 .shot:hover { border-color: var(--accent); }
 .shot:hover img { transform: scale(1.06); }
 
+/* ------------------------------------------------------- Graphic design --- */
+.section__intro { color: var(--ink-soft); max-width: 62ch; margin: -0.8rem 0 2rem; font-size: 1.02rem; }
+.design-gallery { column-count: 3; column-gap: 1rem; }
+@media (max-width: 900px) { .design-gallery { column-count: 2; } }
+@media (max-width: 560px) { .design-gallery { column-count: 1; } }
+.design-item { break-inside: avoid; margin: 0 0 1rem; }
+.design-item figcaption {
+  font-family: var(--font-mono); font-size: .74rem; color: var(--ink-faint); margin-top: .45rem;
+}
+/* natural-aspect variant of .shot for the design gallery */
+.shot--free { aspect-ratio: auto; width: 100%; display: block; }
+.shot--free img { height: auto; }
+
 /* Lightbox */
 .lightbox {
   position: fixed; inset: 0; z-index: 100; display: none;
